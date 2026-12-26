@@ -1,12 +1,30 @@
 # Last Light Engine
 
-A C++17 CPU renderer for animated shorts, extracted from the fourth cut of [**The Last Light**](https://trixxlab-the-last-light.trixx811.chatgpt.site/) by TrixxLab Studios.
+[![Ivo and Lume wear matching pieces of the same red scarf in the keeper’s workshop.](docs/art/together.jpg)](https://trixxlab-the-last-light.trixx811.chatgpt.site/)
 
-[Watch the short online](https://trixxlab-the-last-light.trixx811.chatgpt.site/) · [Download the 1080p film (358 MB)](https://github.com/trixxlab/last-light-engine/releases/download/film-v4/The_Last_Light_V4_180s.mp4) · [Film credits and rights](https://github.com/trixxlab/last-light-engine/releases/tag/film-v4)
+**[Watch The Last Light](https://trixxlab-the-last-light.trixx811.chatgpt.site/)** · [Download the 1080p film](https://github.com/trixxlab/last-light-engine/releases/download/film-v4/The_Last_Light_V4_180s.mp4) · [Making of](docs/MAKING_OF.md) · [Build the demo](#render-a-frame)
+
+> “Grandma, I still put out two cups. One always goes cold.”
+
+*The Last Light* is a three-minute animated short by TrixxLab Studios. A lighthouse keeper gives a stranded creature a piece of his scarf. Later, that scrap of red wool lets us pick her out of a whole sky of lights.
+
+This repository contains the C++17 CPU renderer we extracted from the fourth cut. It builds scenes from code, rasterizes triangles, shades materials, then adds weather and lens effects. You can render the example offline with a C++ compiler. No external assets, GPU, service account or API key are needed.
+
+## From concept art to the screen
+
+| [Character studies](docs/art/Characters.jpg) | [Station 07](docs/art/Station.jpg) |
+| --- | --- |
+| [![Early design studies for the robot and his tiny guest](docs/art/Characters.jpg)](docs/art/Characters.jpg) | [![Exterior and interior concepts for the lighthouse station](docs/art/Station.jpg)](docs/art/Station.jpg) |
+
+The [illustrated production journal](docs/MAKING_OF.md) follows the first 30-panel storyboard through four cuts. See how a piece of red wool solved a continuity problem, why the fall through the ice needed twelve seconds, and how we caught an arm reaching 180% of its reference length.
+
+For the engineering details, open [From a scene to a pixel](docs/PIPELINE.md). It connects the film’s lighting and animation to the C++ functions you can run here.
+
+## A scene you can build
 
 ![A brass orrery with turquoise moons on snow under a banded planet. A still rendered with the included example.](docs/orrery.jpg)
 
-The brass orrery above is a new, self-contained example. Its three rings rotate around a luminous core. The camera, orbiting moons, shadows and snow all follow the frame clock. You can render it offline with a C++ compiler. No external assets, GPU, service account or API key are needed.
+The brass orrery is a self-contained example. Its rings rotate around a luminous core. The camera, orbiting moons, shadows and snow all follow the frame clock. Change the light in [orrery.cpp](examples/orrery.cpp) or [write a scene from scratch](docs/SCENES.md).
 
 ## Render a frame
 
@@ -48,7 +66,7 @@ This produces an eight-second silent animation. The video command needs an FFmpe
 | [optics.h](include/optics.h) | Optional Embree 4 queries for transmission and reflection |
 | [orrery.cpp](examples/orrery.cpp) | A complete animated scene, frame clock and command-line interface |
 
-See [Writing a scene](docs/SCENES.md) for a minimal example and the limits of this implementation. The release isolates the renderer, removes shot-specific overlays and timing, and adds a standalone example, input validation and tests. The film’s characters, narrative scenes, music, sound design and editing project remain separate. This repository cannot reconstruct the short.
+See [Writing a scene](docs/SCENES.md) for a minimal example and the limits of this implementation. The release isolates the renderer, removes shot-specific overlays and timing, and adds a standalone example, input validation and tests. The production models, animation, soundtrack and edit remain separate. The renderer alone cannot reconstruct the film.
 
 ## Optional Embree 4 backend
 
@@ -67,5 +85,7 @@ Run `make test` with Python 3 to check the default executable. After building th
 ## Credits and rights
 
 TrixxLab Studios developed the film and renderer with assistance from OpenAI Codex. [Watch the three-minute film](https://trixxlab-the-last-light.trixx811.chatgpt.site/).
+
+The film, storyboard and [production artwork](docs/art/README.md) retain their separate rights. See [film credits and rights](https://github.com/trixxlab/last-light-engine/releases/tag/film-v4).
 
 The [MIT license](LICENSE) permits commercial use, modification and redistribution of the published software with the required notice. Read [NOTICE](NOTICE.md) for the scope of the release and [third-party credits](THIRD_PARTY.md) for upstream terms. See [SECURITY.md](SECURITY.md) for reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for patches.
