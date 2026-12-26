@@ -1,0 +1,69 @@
+# Last Light Engine
+
+A C++17 CPU renderer for animated shorts, extracted from the fourth cut of [**The Last Light**](https://trixxlab-the-last-light.trixx811.chatgpt.site/) by TrixxLab Studios.
+
+![A brass orrery with turquoise moons on snow under a banded planet. A still rendered with the included example.](docs/orrery.jpg)
+
+The brass orrery above is a new, self-contained example. Its three rings rotate around a luminous core. The camera, orbiting moons, shadows and snow all follow the frame clock. You can render it offline with a C++ compiler. No external assets, GPU, service account or API key are needed.
+
+## Render a frame
+
+On Linux, use a C++17 compiler and GNU Make. The example was tested with GCC on Linux.
+
+```sh
+git clone https://github.com/trixxlab/last-light-engine.git
+cd last-light-engine
+make demo
+```
+
+Open `build/demo.ppm` in an image viewer, or convert it with the optional FFmpeg command below.
+
+```sh
+ffmpeg -i build/demo.ppm build/demo.png
+```
+
+For a quick study of the geometry, try `CLAY=1 ./build/orrery 640 48 > build/clay.ppm`. Set the environment variable only for the process that needs it.
+
+## Render an animation
+
+The example accepts a width in pixels and a starting frame. With two arguments it writes one binary PPM file to standard output. Add a frame count for a raw RGB24 stream, including when the count is one. Frame zero starts at time zero. The example runs at 24 frames per second.
+
+```sh
+./build/orrery 640 0 192 | ffmpeg -v error -f rawvideo -pixel_format rgb24 \
+  -video_size 640x360 -framerate 24 -i - -an -c:v libx264 -crf 18 \
+  -pix_fmt yuv420p -movflags +faststart build/orrery.mp4
+```
+
+This produces an eight-second silent animation. The video command needs an FFmpeg build with libx264. To render a different time range, change the starting frame and count. Height is the integer part of width × 9/16. Use multiples of 32 for widths when encoding 4:2:0 video.
+
+## Inside the renderer
+
+| Source | Responsibility |
+| --- | --- |
+| [api.h](include/api.h) | Vectors, transforms, material types and drawing commands |
+| [geometry.h](include/geometry.h) | Procedural shapes, surfaces, triangle assembly and noise |
+| [render.h](include/render.h) | Rasterization, shadow maps, shading, atmosphere, depth of field, bloom and tone mapping |
+| [optics.h](include/optics.h) | Optional Embree 4 queries for transmission and reflection |
+| [orrery.cpp](examples/orrery.cpp) | A complete animated scene, frame clock and command-line interface |
+
+See [Writing a scene](docs/SCENES.md) for a minimal example and the limits of this implementation. The release isolates the renderer, removes shot-specific overlays and timing, and adds a standalone example, input validation and tests. The film’s characters, narrative scenes, music, sound design and editing project remain separate. This repository cannot reconstruct the short.
+
+## Optional Embree 4 backend
+
+With Embree 4 headers and libraries installed, run `make embree`. The resulting `build/orrery-embree` uses ray queries to sample the scene behind translucent surfaces. The default executable samples the procedural sky instead. Images from the two builds can differ.
+
+For nonstandard installations, pass the include directory and library flags to Make.
+
+```sh
+make embree CPPFLAGS="-I/opt/embree/include" EMBREE_LIBS="-L/opt/embree/lib -lembree4"
+```
+
+## Verification
+
+Run `make test` with Python 3 to check the default executable. After building the optional backend, run `python3 tests/test.py ./build/orrery-embree`. The tests cover the CLI, a small frame, sequence output, reproducibility within a build and the clay pass. Floating-point differences across platforms and compiler settings can affect pixel values.
+
+## Credits and rights
+
+TrixxLab Studios developed the film and renderer with assistance from OpenAI Codex. [Watch the three-minute film](https://trixxlab-the-last-light.trixx811.chatgpt.site/).
+
+The [MIT license](LICENSE) permits commercial use, modification and redistribution of the published software with the required notice. Read [NOTICE](NOTICE.md) for the scope of the release and [third-party credits](THIRD_PARTY.md) for upstream terms. See [SECURITY.md](SECURITY.md) for reporting and [CONTRIBUTING.md](CONTRIBUTING.md) for patches.

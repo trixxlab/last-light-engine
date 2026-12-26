@@ -1,0 +1,9 @@
+/build/
+*.ppm
+*.rgb
+*.mp4
+*.geo
+*.o
+.env
+.env.*
+.DS_Store
