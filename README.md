@@ -2,6 +2,8 @@
 
 A C++17 CPU renderer for animated shorts, extracted from the fourth cut of [**The Last Light**](https://trixxlab-the-last-light.trixx811.chatgpt.site/) by TrixxLab Studios.
 
+[Watch the short online](https://trixxlab-the-last-light.trixx811.chatgpt.site/) · [Download the 1080p film (358 MB)](https://github.com/trixxlab/last-light-engine/releases/download/film-v4/The_Last_Light_V4_180s.mp4) · [Film credits and rights](https://github.com/trixxlab/last-light-engine/releases/tag/film-v4)
+
 ![A brass orrery with turquoise moons on snow under a banded planet. A still rendered with the included example.](docs/orrery.jpg)
 
 The brass orrery above is a new, self-contained example. Its three rings rotate around a luminous core. The camera, orbiting moons, shadows and snow all follow the frame clock. You can render it offline with a C++ compiler. No external assets, GPU, service account or API key are needed.
